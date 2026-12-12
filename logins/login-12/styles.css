@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f1f8;
+  color: #22222f;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: "Euclid Circular B", "Poppins";
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  width: 660px;
+  height: 500px;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 8px solid #ffffff;
+  box-shadow: 0 12px 80px rgba(41, 30, 113, 0.12);
+}
+
+.card-bg {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  background: url("hero.jpg") center/cover no-repeat;
+  border-radius: 20px;
+  translate: 0 0;
+  transition: 0.65s ease-in-out;
+}
+
+.card.login .card-bg {
+  translate: 100% 0;
+}
+
+.hero,
+.form {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  visibility: hidden;
+  transition: 0.65s ease-in-out;
+}
+
+.form {
+  opacity: 0;
+}
+
+.hero h2,
+.hero p {
+  opacity: 0;
+  transition: opacity 0.65s ease-in-out;
+}
+
+.card.login .hero.login h2,
+.card:not(.login) .hero.register h2 {
+  opacity: 1;
+}
+
+.card.login .hero.login p,
+.card:not(.login) .hero.register p {
+  opacity: 0.85;
+}
+
+.hero.register,
+.form.register {
+  translate: -100% 0;
+}
+
+.hero.login,
+.form.login {
+  translate: 100% 0;
+}
+
+.hero.login,
+.form.register {
+  left: 50%;
+}
+
+.card.login :is(.hero.login, .form.login),
+.card:not(.login) :is(.hero.register, .form.register) {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+}
+
+.hero {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #f9f9f9;
+  text-align: center;
+  padding: 0 24px;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 500;
+}
+
+.hero p {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
+.hero button {
+  padding: 12px 40px;
+  border-radius: 32px;
+  letter-spacing: 1px;
+  font-family: inherit;
+  color: inherit;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.hero button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.form {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 32px;
+  background: #ffffff;
+}
+
+.form h2 {
+  font-size: 22px;
+  text-align: center;
+}
+
+.sso {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sso a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #f1f1f8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sso a:hover {
+  background: #e8e8f3;
+}
+
+.sso img {
+  width: 18px;
+  height: 18px;
+}
+
+.form p {
+  margin: 0;
+  text-align: center;
+  opacity: 0.5;
+  font-size: 12px;
+}
+
+.form form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.form input {
+  font-family: inherit;
+  border-radius: 10px;
+  border: 0;
+  background: #f1f1f8;
+  padding: 14px 12px;
+  color: inherit;
+  width: 100%;
+}
+
+.form input::placeholder {
+  color: #9796a6;
+}
+
+.forgot {
+  font-size: 14px;
+  padding-top: 6px;
+  margin-top: 10px;
+  margin-bottom: 7px;
+  opacity: 0.5;
+}
+
+.form button {
+  border: 0;
+  padding: 14px 0;
+  border-radius: 32px;
+  font-family: inherit;
+  letter-spacing: 1px;
+  color: #f9f9f9;
+  width: 160px;
+  margin-top: 10px;
+  background: #22222f;
+  cursor: pointer;
+}
